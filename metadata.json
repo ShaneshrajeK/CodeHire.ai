@@ -1,0 +1,6 @@
+{
+  "name": "CODEHIRE AI",
+  "description": "AI-powered technical assessment platform supporting AI Coding and MCQ rounds on a zero-budget cloud foundation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Consistent component radius tokens */
+  --radius-badge: 4px;
+  --radius-control: 6px;
+  --radius-card: 8px;
+  --radius-dialog: 12px;
+
+  /* Preserved translucent midnight navy SaaS surfaces over galaxy background */
+  --color-canvas: #060D1A;
+  --color-surface: rgba(11, 20, 38, 0.72);
+  --color-surface-solid: #0B1426;
+  --color-surface-elevated: rgba(19, 34, 60, 0.80);
+  --color-border-subtle: rgba(118, 152, 204, 0.18);
+  --color-border-strong: rgba(132, 178, 232, 0.36);
+
+  --color-ink-primary: #F8FAFC;
+  --color-ink-secondary: #A3B3CC;
+  --color-ink-muted: #6E81A0;
+
+  /* Preserved restrained emerald, cyan & electric blue accent system */
+  --color-accent: #10B981;
+  --color-accent-hover: #34D399;
+  --color-accent-ink: #041510;
+  --color-cyan: #22D3EE;
+  --color-blue: #3B82F6;
+
+  /* Preserved semantic state tones */
+  --color-success: #34D399;
+  --color-warning: #FBBF24;
+  --color-danger: #F87171;
+}
+
+@layer base {
+  html {
+    background-color: #030407;
+    color-scheme: dark;
+  }
+
+  body {
+    min-height: 100vh;
+    color: var(--color-ink-primary);
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #030407;
+    /* Galaxy-like blue and black gradient strictly on the global background (preserved exactly) */
+    background-image:
+      /* Soft dark edge vignette */
+      radial-gradient(ellipse 130% 115% at 50% 45%, transparent 40%, rgba(2, 3, 6, 0.85) 100%),
+      /* Upper-left deep cosmic blue drift */
+      radial-gradient(ellipse 75% 65% at 14% 12%, rgba(16, 48, 102, 0.58) 0%, rgba(9, 25, 56, 0.28) 46%, transparent 74%),
+      /* Right-side deep midnight blue glow */
+      radial-gradient(ellipse 70% 70% at 86% 32%, rgba(12, 38, 86, 0.48) 0%, rgba(7, 20, 48, 0.20) 48%, transparent 76%),
+      /* Lower center nebula blue fade into black */
+      radial-gradient(ellipse 85% 55% at 52% 94%, rgba(14, 42, 92, 0.36) 0%, rgba(5, 13, 30, 0.22) 54%, transparent 78%),
+      /* Subtle linear black-to-midnight-blue base */
+      linear-gradient(160deg, #030407 0%, #060D1E 45%, #020306 100%);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+
+  code,
+  pre,
+  kbd {
+    font-family: var(--font-mono);
+  }
+
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    transition-property: color, background-color, border-color, opacity, transform, box-shadow;
+    transition-duration: 160ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  button:not(:disabled):not(.hover-lift):not(.hover-card):active {
+    transform: scale(0.985);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-ink-muted);
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: rgba(52, 211, 153, 0.55);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-hover);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: rgba(16, 185, 129, 0.28);
+    color: #FFFFFF;
+  }
+
+  /* Subtle translucent navy scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgba(6, 13, 26, 0.5);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(118, 152, 204, 0.22);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(132, 178, 232, 0.38);
+  }
+}
+
+/* Restrained translucent navy card surface (8px radius, 1px hairline border, no glow) */
+.glass-panel {
+  background-color: rgba(11, 20, 38, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(118, 152, 204, 0.18);
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(2, 6, 18, 0.22);
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Subtle hover animation primitives for enterprise UI */
+.hover-lift {
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+  border-color: rgba(132, 178, 232, 0.34);
+  box-shadow: 0 8px 20px rgba(2, 6, 18, 0.34);
+}
+
+.hover-lift:active {
+  transform: translateY(0);
+}
+
+.hover-card {
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hover-card:hover {
+  border-color: rgba(132, 178, 232, 0.32);
+  box-shadow: 0 4px 16px rgba(2, 6, 18, 0.28);
+}
+
+.hover-row {
+  transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hover-row:hover {
+  background-color: rgba(19, 34, 60, 0.52);
+  box-shadow: inset 2px 0 0 rgba(52, 211, 153, 0.72);
+}
+
+.metric-num {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+  }
+}
