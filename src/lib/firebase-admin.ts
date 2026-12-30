@@ -12,11 +12,16 @@ import firebaseConfig from '../../firebase-applet-config.json';
  * Do NOT use IAM-dependent Admin SDK calls (user management, custom claims,
  * token revocation checks, or Admin Firestore access) on Starter Tier projects.
  */
+const resolvedProjectId =
+  process.env.FIREBASE_PROJECT_ID?.trim() ||
+  process.env.GOOGLE_CLOUD_PROJECT?.trim() ||
+  firebaseConfig.projectId;
+
 const adminApp = getApps().length
   ? getApp()
   : initializeApp({
-      projectId: firebaseConfig.projectId,
+      projectId: resolvedProjectId,
     });
 
 export const adminAuth = getAuth(adminApp);
-export const firebaseProjectId = firebaseConfig.projectId;
+export const firebaseProjectId = resolvedProjectId;
