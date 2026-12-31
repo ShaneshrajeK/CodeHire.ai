@@ -107,7 +107,7 @@ npm install
 
 #### 2️⃣ Configure Environment Variables
 
-Copy `.env.example` for local development. In Google AI Studio / Cloud Run, configure sensitive values exclusively through **Settings → Secrets**:
+Copy `.env.example` for local development. In Cloud Run, configure sensitive values exclusively through **Settings → Secrets**:
 
 | Variable | Description |
 | :--- | :--- |
